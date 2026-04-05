@@ -1,0 +1,31 @@
+[tools]
+bun = "1.3.11"
+node = "22.22.0"
+
+[settings]
+experimental = true
+pin = true
+
+[hooks]
+postinstall = "bun install"
+
+[env]
+_.path = "node_modules/.bin"
+
+[tasks.dev]
+description = "Start development server"
+run = "astro dev"
+
+[tasks.build]
+description = "Build the project"
+run = "astro build"
+
+[tasks.preview]
+description = "Preview the production build locally via wrangler"
+run = "wrangler dev"
+depends = ["build"]
+
+[tasks.deploy]
+description = "Deploy to Cloudflare Workers"
+run = "wrangler deploy"
+depends = ["build"]
