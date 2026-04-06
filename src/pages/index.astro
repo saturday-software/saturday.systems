@@ -1,11 +1,393 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
-	<Welcome />
+  <main
+    class="max-w-[960px] mx-auto px-5 py-12 min-h-screen flex flex-col sm:px-8 sm:py-16"
+  >
+    <!-- Printer unit -->
+    <section class="printer-section mb-16 sm:mb-24">
+      <div class="printer-perspective">
+        <!-- Printer body — 3D box -->
+        <div class="printer">
+          <!-- Top surface (visible due to perspective) -->
+          <div class="printer-top-surface">
+            <!-- Paper input tray (rear) -->
+            <div class="paper-input-tray">
+              <div class="tray-guide"></div>
+              <div class="tray-guide"></div>
+            </div>
+            <!-- Ridges / vents on top -->
+            <div class="printer-vents">
+              <div class="vent"></div>
+              <div class="vent"></div>
+              <div class="vent"></div>
+              <div class="vent"></div>
+              <div class="vent"></div>
+              <div class="vent"></div>
+              <div class="vent"></div>
+            </div>
+          </div>
+          <!-- Front face -->
+          <div class="printer-face">
+            <div class="display">
+              <span class="display-text">SATURDAY_SYSTEMS</span>
+            </div>
+            <div class="printer-controls">
+              <div class="led led-on"></div>
+              <div class="led"></div>
+              <div class="btn"></div>
+              <div class="btn"></div>
+            </div>
+          </div>
+          <!-- Paper output slot -->
+          <div class="paper-slot">
+            <div class="slot-interior"></div>
+          </div>
+          <!-- Bottom lip -->
+          <div class="printer-bottom-lip"></div>
+        </div>
+      </div>
+
+      <!-- Paper feeding out -->
+      <div class="tractor-paper">
+        <div class="tractor-strip">
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+        </div>
+        <div class="perforation"></div>
+        <div class="paper-content text-sm leading-loose">
+          <p class="text-muted mb-6">Hello from Brooklyn, NY</p>
+
+          <p class="mb-4">
+            We're a software engineering collective that grew out of <a
+              href="https://sideprojectsaturday.com"
+              class="border-b border-ink hover:border-muted transition-colors"
+              >Side Project Saturday</a
+            >.
+          </p>
+
+          <p class="mb-4">
+            We're builders drawn to small, valuable problems that are under
+            served by the traditional SaaS market.
+          </p>
+
+          <p class="mb-4">It's the early days, please check back soon.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="tractor-strip">
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-auto pt-16">
+      <div
+        class="border-t border-warm-border pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs tracking-[0.1em] text-muted"
+      >
+        <p>&copy; SATURDAY SYSTEMS</p>
+        <a
+          href="mailto:hello@saturday.systems"
+          class="text-ink hover:text-muted transition-colors"
+          >HELLO@SATURDAY.SYSTEMS</a
+        >
+      </div>
+    </footer>
+  </main>
 </Layout>
+
+<style>
+  /* Perspective wrapper — looking down at a desk */
+  .printer-perspective {
+    perspective: 800px;
+    perspective-origin: 50% 0%;
+  }
+
+  /* Printer body — bottom recedes, top closer to viewer */
+  .printer {
+    position: relative;
+    transform: rotateX(-12deg);
+    transform-origin: center top;
+    transform-style: preserve-3d;
+  }
+
+  /* Top surface — receding plane, narrower at back */
+  .printer-top-surface {
+    background: linear-gradient(to bottom, #c8c4bd, #d5d1ca);
+    border-radius: 6px 6px 0 0;
+    padding: 14px 24px 8px;
+    border: 1px solid #b8b5ad;
+    border-bottom: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transform: perspective(600px) rotateX(20deg);
+    transform-origin: center bottom;
+  }
+
+  /* Paper input tray at the back */
+  .paper-input-tray {
+    background-color: #c0bdb5;
+    border-radius: 3px 3px 0 0;
+    height: 18px;
+    margin: 0 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    border: 1px solid #b0ada5;
+  }
+
+  .tray-guide {
+    width: 16px;
+    height: 4px;
+    background-color: #b0ada5;
+    border-radius: 2px;
+  }
+
+  /* Vent lines on top */
+  .printer-vents {
+    display: flex;
+    gap: 3px;
+    flex-direction: column;
+  }
+
+  .vent {
+    height: 1.5px;
+    background: linear-gradient(
+      to right,
+      transparent 5%,
+      #c0bdb5 5%,
+      #c0bdb5 30%,
+      transparent 30%,
+      transparent 35%,
+      #c0bdb5 35%,
+      #c0bdb5 65%,
+      transparent 65%,
+      transparent 70%,
+      #c0bdb5 70%,
+      #c0bdb5 95%,
+      transparent 95%
+    );
+    border-radius: 1px;
+  }
+
+  /* Front face — dark panel */
+  .printer-face {
+    background: linear-gradient(to bottom, #404040, #3a3a3a, #353535);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-left: 1px solid #b8b5ad;
+    border-right: 1px solid #b8b5ad;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .display {
+    background-color: #1a1a1a;
+    border: 2px solid #2a2a2a;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    box-shadow:
+      inset 0 2px 8px rgba(0, 0, 0, 0.5),
+      0 1px 0 rgba(255, 255, 255, 0.05);
+    flex: 1;
+  }
+
+  .display-text {
+    font-size: clamp(1.25rem, 4vw, 2.5rem);
+    color: #d4a24c;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 10px rgba(212, 162, 76, 0.4);
+  }
+
+  .printer-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #555;
+    border: 1px solid #2a2a2a;
+  }
+
+  .led-on {
+    background-color: #6abf69;
+    box-shadow: 0 0 6px rgba(106, 191, 105, 0.5);
+  }
+
+  .btn {
+    width: 18px;
+    height: 10px;
+    background-color: #555;
+    border-radius: 2px;
+    border: 1px solid #2a2a2a;
+  }
+
+  /* Paper output slot — clear opening */
+  .paper-slot {
+    background-color: #d5d1ca;
+    padding: 4px 32px;
+    border-left: 1px solid #b8b5ad;
+    border-right: 1px solid #b8b5ad;
+  }
+
+  .slot-interior {
+    height: 8px;
+    background-color: #3a3a3a;
+    border-radius: 1px;
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Bottom lip of the printer */
+  .printer-bottom-lip {
+    height: 6px;
+    background: linear-gradient(to bottom, #d5d1ca, #ccc8c0);
+    border: 1px solid #b8b5ad;
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+  }
+
+  /* Tractor feed paper — narrower than the printer, tucked under lip */
+  .tractor-paper {
+    display: flex;
+    align-items: stretch;
+    margin: -33px 64px 0;
+    position: relative;
+    z-index: 1;
+    transform: perspective(1400px) rotateX(-3deg);
+    transform-origin: center top;
+  }
+
+  /* Shadow overlay from printer lip onto paper */
+  .tractor-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.4),
+      rgba(0, 0, 0, 0.08) 60%,
+      transparent
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tractor-strip {
+    width: 44px;
+    min-width: 44px;
+    background-color: #f0ece5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 12px 0;
+    border: 1px solid #ccc8c0;
+    border-top: none;
+  }
+
+  .tractor-strip:first-child {
+    border-right: none;
+  }
+
+  .tractor-strip:last-child {
+    border-left: none;
+  }
+
+  .hole {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #e8e4dd;
+    border: 1px solid #c0bdb5;
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.1),
+      0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .perforation {
+    width: 0px;
+    border-left: 1px dashed #c0bdb5;
+  }
+
+  .paper-content {
+    flex: 1;
+    background-color: #f0ece5;
+    padding: 2.5rem 3rem;
+    border-bottom: 1px solid #ccc8c0;
+  }
+
+  @media (max-width: 640px) {
+    .printer-perspective {
+      perspective: 600px;
+    }
+
+    .printer {
+      transform: rotateX(-8deg);
+    }
+
+    .printer-face {
+      padding: 1rem 1.25rem;
+    }
+
+    .display {
+      padding: 0.5rem 1rem;
+    }
+
+    .printer-controls {
+      gap: 6px;
+    }
+
+    .paper-slot {
+      padding: 3px 16px;
+    }
+
+    .tractor-paper {
+      margin: -20px 32px 0;
+    }
+
+    .tractor-strip {
+      width: 30px;
+      min-width: 30px;
+    }
+
+    .hole {
+      width: 9px;
+      height: 9px;
+    }
+
+    .paper-content {
+      padding: 1.5rem 1.25rem;
+    }
+  }
+</style>
