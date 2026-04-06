@@ -36,9 +36,9 @@ import Layout from "../layouts/Layout.astro";
             </div>
             <div class="printer-controls">
               <div class="led led-on"></div>
-              <div class="led"></div>
-              <div class="btn"></div>
-              <div class="btn"></div>
+              <div class="led secondary-control"></div>
+              <div class="btn secondary-control"></div>
+              <div class="btn secondary-control"></div>
             </div>
           </div>
           <!-- Paper output slot -->
@@ -384,6 +384,10 @@ import Layout from "../layouts/Layout.astro";
     .hole {
       width: 9px;
       height: 9px;
+    }
+
+    .secondary-control {
+      display: none;
     }
 
     .paper-content {

@@ -17,6 +17,15 @@ const { title = 'Saturday Systems' } = Astro.props;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Saturday Systems is a software engineering collective based in Brooklyn, NY. We solve small problems for small to medium businesses." />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content="A software engineering collective solving underserved problems." />
+		<meta property="og:image" content="https://saturday.systems/og-card.png" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://saturday.systems" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content="A software engineering collective solving underserved problems." />
+		<meta name="twitter:image" content="https://saturday.systems/og-card.png" />
 		<title>{title}</title>
 	</head>
 	<body class="bg-warm-white text-ink font-mono min-h-screen antialiased">
